@@ -2390,8 +2390,7 @@ async def account_loop_guest(uid, password):
             print_info(f"[LOGIN] Guest {uid}...")
             try: bot_state.update_status(str(uid), "CONNECTING")
             except Exception: pass
-            ad = await process_account_uid_pass(uid, password) 
-                    break
+            ad = await process_account_uid_pass(uid, password)
             if not ad: 
                 print_error(f"Login failed {uid}, retry 15s")
                 try: bot_state.update_status(str(uid), "ERROR")
